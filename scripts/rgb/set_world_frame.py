@@ -19,7 +19,12 @@ from utils.calib_utils import load_cam_params, save_pose_matrix_to_yaml, get_aru
 
 ### Initialize cams stream
 camera_dict = list_cameras_with_v4l2()
-captures = [cv2.VideoCapture(idx, cv2.CAP_V4L2) for idx in camera_dict.keys()]
+#captures = [cv2.VideoCapture(idx, cv2.CAP_V4L2) for idx in camera_dict.keys()]
+
+# Filter out RealSense, keep only RGB cameras
+rgb_cameras = {path: name for path, name in camera_dict.items() if "RealSense" not in name}
+captures = [cv2.VideoCapture(path, cv2.CAP_V4L2) for path in rgb_cameras.keys()]
+
 
 for idx, cap in enumerate(captures):
     if not cap.isOpened():

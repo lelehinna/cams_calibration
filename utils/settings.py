@@ -13,11 +13,11 @@ class Settings:
     # CAMS CALIB 
     # checkerboard params
     checkerboard_rows: int = 7# number of rows on the checkerboard -1 
-    checkerboard_columns: int = 10 # number of columns on the checkerboard -1 
-    checkerboard_scaling: float = 0.025 # size of squares in meters
+    checkerboard_columns: int = 6 # number of columns on the checkerboard -1 
+    checkerboard_scaling: float = 0.108 # size of squares in meters
     # wand params
     wand_end_effector_local_pos: np.ndarray = field(
-        default_factory=lambda: np.array([[0.000], [0.271], [0.000]]) # local pose of wand's end effector for pointing calibration
+        default_factory=lambda: np.array([[0.000], [-0.275], [0.000]]) # local pose of wand's end effector for pointing calibration
     )
     wand_marker_size: float = 0.176 # Marker size in meters (17.6 cm)
 
@@ -25,5 +25,5 @@ class Settings:
     checkerboard_configs: List[Dict[str, Union[int, float]]] = field(default_factory=lambda: [
         {"rows": 7, "columns": 10, "square_size": 0.025},  # Small chessboard
         {"rows": 6, "columns": 7, "square_size": 0.108}    # Large chessboard
-    ])
+    ]) 
 

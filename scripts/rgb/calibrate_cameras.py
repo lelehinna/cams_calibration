@@ -18,8 +18,17 @@ import cv2
 from utils.calib_utils import calibrate_camera, save_cam_params, load_cam_params, stereo_calibrate, save_cam_to_cam_params, list_cameras_with_v4l2
 
 ## Initialize cams stream
+## Initialize cams stream
 camera_dict = list_cameras_with_v4l2()
-captures = [cv2.VideoCapture(idx, cv2.CAP_V4L2) for idx in camera_dict.keys()]
+
+# Filter to only RGB cameras (exclude RealSense)
+rgb_cameras = {path: name for path, name in camera_dict.items() if "RealSense" not in name}
+print("Detected RGB cameras:", rgb_cameras)
+
+captures = [cv2.VideoCapture(path, cv2.CAP_V4L2) for path in rgb_cameras.keys()]
+
+# camera_dict = list_cameras_with_v4l2()
+# captures = [cv2.VideoCapture(idx, cv2.CAP_V4L2) for idx in camera_dict.keys()]
 
 for idx, cap in enumerate(captures):
     if not cap.isOpened():
